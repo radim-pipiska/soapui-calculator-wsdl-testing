@@ -308,7 +308,7 @@ Hypotéza k D (nepotvrzeno): server nenalezené `intA` a `intB` vzal jako výcho
   - Aserce na `faultstring` s hvězdičkami (Allow Wildcards zaškrtnuto) byla **červená už ve výchozím stavu** na Divide 2 / 0. Tvrzení AI, že wildcard pohltí konce řádků, se nepotvrdilo. Příčinu zatím neznám. Hypotéza o novém řádku zůstává neověřená: pokus s `normalize-space` (řádek W) nelze použít, protože wildcard nefunguje na výsledku funkce (řádek AI). Následná sabotáž `DivideByZeroException` proto nic nedokazuje.
   - `DivideResult` a odpověď 200 pro 2 / 2: potvrzeno (HTTP 200, `DivideResult` = 1), AI to ale neoznačila jako předpoklad.
   - Wildcard `soap:*` na `faultcode` funguje (zelená, řádek V). Výraz s více hvězdičkami na `faultstring` selhal, ale pokus s `normalize-space` (řádek W) je neplatný: wildcard nefunguje na výsledku funkce (řádek AI). Hypotéza o novém řádku na uzlu `faultstring` zůstává neověřená, příčina je neznámá.
-  - Výstup z EN promptu obsahuje „Prohlášení o předpokladech“, výstup z CZ ne. Pokud oba prompty běžely ve stejné konverzaci, nejsou výsledky nezávislé `[OVĚŘIT]`.
+  - Výstup z EN promptu obsahuje „Prohlášení o předpokladech“, výstup z CZ ne. Oba prompty běžely v nezávislých chatech `[POZOROVÁNO]`.
 
 ## 6b. Řetězení kroků: TestSuite „Calculator“, TestCase „Chain“
 
@@ -383,7 +383,7 @@ Závěry:
 - [x] Doplnit screenshoty do `screenshots/`
 - [ ] Ověřit v requestu SoapUI, jak SOAP 1.2 přenáší action (sekce 1, řádek s `[OVĚŘIT]`)
 - [x] Řádek F (očekávaná hodnota `12` plus nový řádek): doložit screenshotem nebo smazat
-- [ ] Výstupy AI CZ a EN: ověřit, zda běžely v nezávislých chatech (sekce 6, `[OVĚŘIT]`)
+- [x] Výstupy AI CZ a EN: ověřit, zda běžely v nezávislých chatech (sekce 6, `[OVĚŘIT]`)
 - [x] Před posledním exportem: po každém běhu Chainu vrátit `intA` v `Add_Druhy` na `-1`
 - [x] E-mail v commitech: v GitHub Desktop a v Settings → Emails zapnuto skrytí e-mailové adresy, jinak je v historii vidět.
 - [x] [Kontrola e-mailu ve starších commitech](screenshots/Checking_email_in_older_commits.png): v terminálu Codespaces použit příkaz `git log --format='%ae %ce' | sort -u`

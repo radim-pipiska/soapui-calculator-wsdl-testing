@@ -13,7 +13,6 @@ Dokumenty ve složce `docs/`, stav je uveden u každého.
 - [Tři typické problémy front a otázky na analytika](docs/messaging-risks.md): návrh bez reálného brokeru
 - [Asynchronní testování a polling](docs/sync-vs-async.md): návrh, sabotáže zatím neprovedeny
 - [REST, SOAP a messaging očima testera](docs/rest-soap-messaging.md): srovnání, část z AI, messaging z cvičení
-- [Případová studie: falešně zelené testy v Postmanu](docs/postman-silent-failure-unresolved-variable.md): pokusy na tréninkovém Vacation API (14. 11. 2026), kolekce není součástí repozitáře
 
 ## Obsah repozitáře
 
