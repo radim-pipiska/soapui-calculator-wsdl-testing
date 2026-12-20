@@ -2,17 +2,18 @@
 
 Učební projekt (říjen–listopad 2026): testování SOAP API v **SoapUI 5.10.0** na veřejné demo službě třetí strany `http://www.dneonline.com/calculator.asmx?WSDL`. Nejsem autor ani provozovatel služby. Specifikace chování neexistuje, proto jsou závěry označeny jako **pozorování**, ne jako potvrzené vady.
 
-Repozitář obsahuje také materiály z další fáze učebního projektu (integrační architektura, Postman), viz níže.
+Repozitář obsahuje také dokumenty o integrační architektuře a negativním testování (mockování v Postmanu, hraniční hodnoty, fronty zpráv), viz níže.
 
-## Fáze 2A: integrační architektura a negativní testování
+## Integrační architektura a negativní testování
 
 Dokumenty ve složce `docs/`, stav je uveden u každého.
 
-- [Návrh odpovědí mocku platební služby](docs/mocking.md): mock v Postmanu, ověřeno během v Runneru a sabotážemi (8. 11. 2026)
+- [Návrh odpovědí mocku platební služby](docs/mocking.md): mock v Postmanu, ověřeno během běhu v Runneru a sabotážemi (8. 11. 2026)
 - [Testovací sada dat pro POST /payments a Calculator](docs/boundary-testing.md): ekvivalenční třídy a hranice, fiktivní specifikace, část hodnot z pozorování na Calculatoru
 - [Tři typické problémy front a otázky na analytika](docs/messaging-risks.md): návrh bez reálného brokeru
 - [Asynchronní testování a polling](docs/sync-vs-async.md): návrh, sabotáže zatím neprovedeny
 - [REST, SOAP a messaging očima testera](docs/rest-soap-messaging.md): srovnání, část z AI, messaging z cvičení
+- Případová studie o falešně zelených testech v Postmanu (překlep v názvu proměnné, hlídač nevyhodnocených proměnných) je v repozitáři [vacation-api-integration-testing](https://github.com/radim-pipiska/vacation-api-integration-testing/blob/main/docs/postman-silent-failure-unresolved-variable.md).
 
 ## Obsah repozitáře
 
@@ -20,7 +21,7 @@ Dokumenty ve složce `docs/`, stav je uveden u každého.
 - `notes.md` pozorování, experimenty a doslovné hlášky
 - `docs/ai-review.md` kontrola výstupů AI (tvrzení, ověření, verdikt)
 - `postman/Payment_Service_Mock.postman_collection.json` kolekce Postman pro mock platební služby (adresa mock serveru není součástí)
-- `docs/` dokumenty z fáze 2A (viz výše)
+- `docs/` dokumenty o integrační architektuře (viz výše)
 - `prompts/` verze promptů pro AI a jejich výstupy
 - `screenshots/` důkazy k experimentům
 
@@ -62,7 +63,7 @@ Použité aserce: SOAP Response, Schema Compliance, XPath Match (včetně funkce
 
 ## Stav
 
-Rozpracováno. Poslední ověřený zelený běh: Calculator 31. 10. 2026, Payment Service Mock 8. 11. 2026. Otevřené body jsou na konci `notes.md`.
+Uzavřeno k 20. 12. 2026. Poslední ověřený zelený běh: Calculator 31. 10. 2026, Payment Service Mock 8. 11. 2026. Otevřené body jsou na konci `notes.md`.
 
 ## Licence
 
