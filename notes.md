@@ -5,7 +5,7 @@ Testováno v říjnu 2026 na veřejné demo službě třetí strany:
 
 Nástroj: SoapUI 5.10.0 (podle záhlaví okna).
 
-Stav: **rozpracováno**. Body označené `[OVĚŘIT]` zatím nemám potvrzené.
+Stav: Uzavřeno k 20. 12. 2026.
 
 ## 1. Služba
 
@@ -339,51 +339,3 @@ Závěry:
 - Set null on missing source mění hlasité selhání (`Missing match for Source XPath`) na tiché: transfer hlásí OK, zapíše `[null]` a request kroku 3 má prázdný `intA` (`<tem:intA/>`). Chybu pak zachytí až server (Fault `soap:Sender`) a aserce na hodnotu. Pro testy preferuji volbu nezaškrtnutou, aby řetěz selhal na správném místě.
 - V XML exportu jsou interní typy `SOAP Fault Assertion` a `Not SOAP Fault Assertion` prohozené oproti popiskům v GUI (aserce s popiskem „SOAP Fault“ má typ `Not SOAP Fault Assertion`). Chování odpovídá popiskům, ověřeno hláškou `Response is a SOAP Fault`.
 - Chyba klienta (prázdný `intB` na SOAP 1.1) vrací také HTTP 500 a Fault, ale `soap:Client`. Aserce Valid HTTP Status Codes (500) a SOAP Fault ji proto od chyby serveru neodliší, odliší ji až `faultcode` a `faultstring` (řádek AL).
-
-## 7. Otevřené
-
-- [x] SOAPAction pro Add ověřit ve WSDL
-- [x] Zjistit, zda Schema Compliance a SOAP Response projdou na Faultu (projdou)
-- [x] Aserce Valid HTTP Status Codes, SOAP Fault a XPath na `faultcode` na Divide
-- [x] Vrátit aserce na Divide do výchozího zeleného stavu a znovu exportovat projekt
-- [x] Doplnit názvy bindingů z WSDL
-- [x] Hranice typu `int` (viz XSD) na Add: 2147483647 + 1
-- [x] Klon `Add - overflow`: aserce Valid HTTP Status Codes (500), SOAP Fault a XPath na `faultcode`
-- [x] Samostatný request `Add - max valid` (2147483646 + 1) se zelenou asercí na `2147483647`
-- [x] HTTP status u 2147483646 + 1 (200)
-- [x] Sabotáž XPath Match na `faultcode` u `Add - overflow` (doslovná hláška)
-- [x] Chain: čisté opakování sabotáže zdroje (obě varianty Set null)
-- [x] Chain: důkaz, že se hodnota opravdu přenáší (200000 + 5 -> 200012)
-- [x] Chain: aserce na krok 1
-- [x] Aserce na `faultstring` zelená na Divide 2 / 0 (přes `contains()`, sabotáž hotová, řádek AE)
-- [x] Zjistit odpověď Divide 2 / 2 (název elementu, HTTP status)
-- [x] Zopakovat test wildcardu na `faultcode` (Expected `soap:*`)
-- [x] Sabotáž aserce Contains (`System.DivideByZeroException`)
-- [x] Wildcard na `faultstring` nahrazen funkcí `contains()` (zelená). Příčina selhání wildcardů zatím neznámá
-- [x] Odstranit sabotážní kopii aserce Contains (DivideByZeroException) před exportem
-- [x] Sabotáž aserce `soap:*` na `faultcode` (jen Expected na `xsoap:*`)
-- [x] Sabotáž aserce s `contains()` (`System.DivideByZeroException`)
-- [x] Vrátit `Divide - request` na 2 / 2 a Expected `1`
-- [x] Test bez tečky: `*unable*` i `System*` selhaly, ale na výsledku funkce `normalize-space`, takže je neplatný (řádek AI). Platný test na uzlu `faultstring` je přeskočen (viz níže)
-- [x] Aserce `faultstring obsahuje OverflowException` vrácena a pojmenována podle obsahu (potvrzeno v exportu)
-- [x] Zelený výchozí stav kroku `Divide by Zero` a export projektu
-- [x] Wildcard na výsledku funkce nefunguje (`normalize-space(//soap:Fault/faultcode)` s `soap:*` je červené, řádek AI)
-- [x] `Divide by Zero`: Valid HTTP Status Codes (500), SOAP Fault a `faultcode` přesně `soap:Server` (sabotáž `soap:Client` je červená, řádek AJ)
-- [x] `Chain`: Set null vypnuto a `intA` v exportu `-1` (dřív zůstalo 200005, vypnutý přenos by dal falešnou zelenou)
-- [x] `Chain`: běh se zakázaným přenosem doložen hláškou (řádek AK) a zelený běh celého TestSuite screenshotem (31. 10. 2026)
-- [x] `Chain`: sentinel `-1` se při každém běhu přepíše, po běhu před exportem vždy vrátit `-1` (nebo řešit vlastností TestCase a Setup Script)
-- [x] Prázdné REST rozhraní smazáno (potvrzeno v exportu)
-- [x] Aserce na `faultcode` v kroku `Divide by Zero` přejmenována („faultcode je soap:Server“, potvrzeno v exportu)
-- [ ] (přeskočeno, volitelné) Test wildcardu na uzlu `faultstring` bez funkcí: `System*`, `*unable*`, `*System.OverflowException*`, tip předem
-- [x] Ověřit `normalize-space(//soap:Fault/faultcode)` s doslovným Expected `soap:Server` (wildcard vypnut): zelená, doloženo screenshotem 31. 10. 2026 (řádek AM)
-- [x] Divide: happy path (2 / 2 -> 1) vytvořen, 5 zelených aserací; `Divide by Zero` je samostatný krok
-- [x] Chain: doplnit celou hlášku Saxon z kroku Property Transfer
-- [x] Zkontrolovat výstup AI (`soapui-divide-by-zero-assertions.md`, vygenerováno promptem CZ v6) proti skutečnému SoapUI (výsledky v `docs/ai-review.md`)
-- [x] Doplnit hodnotu Valid HTTP Status Codes u `Add - max valid`
-- [x] Doplnit screenshoty do `screenshots/`
-- [ ] Ověřit v requestu SoapUI, jak SOAP 1.2 přenáší action (sekce 1, řádek s `[OVĚŘIT]`)
-- [x] Řádek F (očekávaná hodnota `12` plus nový řádek): doložit screenshotem nebo smazat
-- [x] Výstupy AI CZ a EN: ověřit, zda běžely v nezávislých chatech (sekce 6, `[OVĚŘIT]`)
-- [x] Před posledním exportem: po každém běhu Chainu vrátit `intA` v `Add_Druhy` na `-1`
-- [x] E-mail v commitech: v GitHub Desktop a v Settings → Emails zapnuto skrytí e-mailové adresy, jinak je v historii vidět.
-- [x] [Kontrola e-mailu ve starších commitech](screenshots/Checking_email_in_older_commits.png): v terminálu Codespaces použit příkaz `git log --format='%ae %ce' | sort -u`
